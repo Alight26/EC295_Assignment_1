@@ -1,0 +1,204 @@
+         i ncrimes age_first_crime  fage12  years_educ  some_crimes
+0        1      10              11     0.0        10.0          1.0
+1        2      13   9 and Younger     0.0         9.0          1.0
+2        3      10   9 and Younger     0.0         9.0          1.0
+3        4       0   9 and Younger     0.0         9.0          0.0
+4        5      14   9 and Younger     0.0         9.0          1.0
+...    ...     ...             ...     ...         ...          ...
+1338  1339      13              13     1.0         8.0          1.0
+1339  1340       5              14     1.0         9.0          1.0
+1340  1341       8   9 and Younger     0.0         9.0          1.0
+1341  1342       2   9 and Younger     0.0         9.0          1.0
+1342  1343     105   9 and Younger     0.0        10.0          1.0
+
+[1343 rows x 6 columns]
+ncrimes: category
+Age of first crime: category
+Checking number of crimes format: 0        10
+1        13
+2        10
+3         0
+4        14
+       ... 
+1338     13
+1339      5
+1340      8
+1341      2
+1342    105
+Name: ncrimes, Length: 1343, dtype: category
+Categories (353, int64): [0 < 1 < 2 < 3 ... 2939 < 2994 < 3022 < 3493]
+Same thing for other: 0                  11
+1       9 and Younger
+2       9 and Younger
+3       9 and Younger
+4       9 and Younger
+            ...      
+1338               13
+1339               14
+1340    9 and Younger
+1341    9 and Younger
+1342    9 and Younger
+Name: age_first_crime, Length: 1343, dtype: category
+Categories (9, object): ['9 and Younger' < 10 < 11 < 12 ... 14 < 15 < 16 < 17]
+afc: 0       11
+1        9
+2        9
+3        9
+4        9
+        ..
+1338    13
+1339    14
+1340     9
+1341     9
+1342     9
+Name: age_first_crime_int, Length: 1343, dtype: int64, int64
+ncrimes: 0        10
+1        13
+2        10
+3         0
+4        14
+       ... 
+1338     13
+1339      5
+1340      8
+1341      2
+1342    105
+Name: ncrimes, Length: 1343, dtype: int64, int64
+Number of observations: 1276
+Number of variables: 7
+
+ Variable names: 
+['i', 'ncrimes', 'age_first_crime', 'fage12', 'years_educ', 'some_crimes', 'age_first_crime_int']
+
+ Variable types: 
+i                         int16
+ncrimes                   int64
+age_first_crime        category
+fage12                  float64
+years_educ              float64
+some_crimes             float64
+age_first_crime_int       int64
+dtype: object
+ncrimes
+count    1276.000000
+mean      155.231975
+std       376.703267
+min         0.000000
+25%         3.000000
+50%        13.000000
+75%        91.250000
+max      3493.000000
+Name: ncrimes, dtype: float64
+Median:    13.000000
+
+
+age_first_crime
+count    1276.000000
+mean       10.418495
+std         1.823275
+min         9.000000
+25%         9.000000
+50%         9.000000
+75%        12.000000
+max        17.000000
+Name: age_first_crime_int, dtype: float64
+Median:    9.000000
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                ncrimes   R-squared:                       0.008
+Model:                            OLS   Adj. R-squared:                  0.007
+Method:                 Least Squares   F-statistic:                     10.26
+Date:                Thu, 05 Feb 2026   Prob (F-statistic):            0.00139
+Time:                        19:35:12   Log-Likelihood:                -9373.5
+No. Observations:                1276   AIC:                         1.875e+04
+Df Residuals:                    1274   BIC:                         1.876e+04
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+const                 347.6526     60.978      5.701      0.000     228.025     467.280
+age_first_crime_int   -18.4691      5.765     -3.204      0.001     -29.780      -7.159
+==============================================================================
+Omnibus:                     1112.978   Durbin-Watson:                   1.978
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            27095.037
+Skew:                           4.105   Prob(JB):                         0.00
+Kurtosis:                      24.029   Cond. No.                         61.9
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+beta0(Const) and beta1(age_first_crime_int): 
+const                  347.652600
+age_first_crime_int    -18.469138
+dtype: float64
+Average age of first crime: 10.418495297805643
+Predicted number of crimes for sample average: 155.2319749216302
+Predicted number of crimes for 9 and under: 181.4303599836995
+Predicted number of crimes for age 17: 33.677257931985025
+Difference between min and max age of first crime: 147.75310205171448
+SER: 375.3423603172824
+R^2: 0.007990958565029738
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                ncrimes   R-squared:                       0.010
+Model:                            OLS   Adj. R-squared:                  0.009
+Method:                 Least Squares   F-statistic:                     11.73
+Date:                Thu, 05 Feb 2026   Prob (F-statistic):           0.000636
+Time:                        19:35:12   Log-Likelihood:                -7941.9
+No. Observations:                1213   AIC:                         1.589e+04
+Df Residuals:                    1211   BIC:                         1.590e+04
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+const                 178.3079     27.917      6.387      0.000     123.537     233.079
+age_first_crime_int    -9.0104      2.631     -3.425      0.001     -14.172      -3.848
+==============================================================================
+Omnibus:                      732.413   Durbin-Watson:                   2.057
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             5198.513
+Skew:                           2.853   Prob(JB):                         0.00
+Kurtosis:                      11.385   Cond. No.                         61.6
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+beta0(Const) and beta1(age_first_crime_int): 
+const                  178.307876
+age_first_crime_int     -9.010371
+dtype: float64
+Original: const                  347.652600
+age_first_crime_int    -18.469138
+dtype: float64
+Coefficient for X: -18.46913775646431
+Standard Error: 5.76527838175002
+T-Stat: -3.203511874626616
+p-values: 0.0013912432135122657
+df: 1274
+Deciion (p < 0.01): Reject H0
+Variable tested: age_first_crime_int
+df: 1274
+t-statistic: -2.162798902466765
+p-value: 0.030742202997762928
+
+Decision at 5% (p < 0.05): Reject H0
+Decision at 1% (p < 0.01): Fail to reject H0
+df: 1274
+Critical value: 1.65
+t value from part c: -2.857
+result: Fail to reject H0
+90% Confidence Interval for the effect of a one-year increase in age at first crime
+
+beta1_hat: -18.46913775646431
+SE(beta1_hat): 5.76527838175002
+df: 1274
+Critical value (90%): 1.645
+90% CI: (-27.953020694443094, -8.985254818485526)
+95% Confidence Interval for a TWO-year increase in age at first crime
+
+Two-year effect estimate: -36.93827551292862
+SE(two-year effect): 11.53055676350004
+df: 1274
+Critical value (95%): 1.96
+95% CI: (-59.538166769388695, -14.33838425646854)
